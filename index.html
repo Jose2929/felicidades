@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños 15!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Archivo:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #87CEEB;
+            --color-secondary: #DDA0DD;
+            --color-accent1: #AFEEEE;
+            --color-accent2: #FFB6C1;
+            --color-accent3: #E6E6FA;
+            --color-accent4: #98FF98;
+            --text-dark: #ffffff;
+            --text-light: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #AFEEEE 25%, #DDA0DD 50%, #FFB6C1 75%, #E6E6FA 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-dark);
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* SECCIÓN 1: HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(175, 238, 238, 0.25) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(221, 160, 221, 0.25) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .celebration-emoji {
+            font-size: 80px;
+            animation: bounce 2s ease-in-out infinite;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-40px) scale(1.1); }
+        }
+
+        .hero h1 {
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            color: #ffffff;
+            animation: scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotateY(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: #ffffff;
+            font-weight: 600;
+            animation: fadeInUp 1s ease 0.3s both;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating-emojis {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .emoji-float {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-60px) rotate(10deg) scale(1.3); }
+        }
+
+        /* SECCIÓN 2: MENSAJES */
+        .messages-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(175, 238, 238, 0.2) 0%, rgba(221, 160, 221, 0.2) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: clamp(2rem, 8vw, 3rem);
+            border-radius: 30px;
+            margin: 20px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            opacity: 0;
+        }
+
+        .message-card.slide-left {
+            animation: slideInLeft 0.8s ease forwards;
+        }
+
+        .message-card.slide-right {
+            animation: slideInRight 0.8s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-card:nth-child(1) {
+            border-color: var(--color-primary);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 0, 110, 0.05));
+        }
+
+        .message-card:nth-child(2) {
+            border-color: var(--color-secondary);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(251, 86, 7, 0.05));
+        }
+
+        .message-card:nth-child(3) {
+            border-color: var(--color-accent2);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(131, 56, 236, 0.05));
+        }
+
+        .message-card:nth-child(4) {
+            border-color: var(--color-accent4);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(6, 255, 165, 0.05));
+        }
+
+        .message-card p {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        /* SECCIÓN 3: NÚMEROS IMPORTANTES */
+        .milestone-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(255, 182, 193, 0.2) 0%, rgba(135, 206, 235, 0.2) 100%);
+            position: relative;
+        }
+
+        .milestone-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .milestone-item {
+            text-align: center;
+            animation: fadeInScale 0.8s ease both;
+        }
+
+        .milestone-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .milestone-item:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .milestone-item.center-milestone {
+            flex-basis: 100%;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .milestone-number {
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(3rem, 12vw, 5rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+            display: block;
+            position: relative;
+        }
+
+        .milestone-item.center-milestone .milestone-number {
+            font-size: clamp(5rem, 25vw, 8rem);
+        }
+
+        .milestone-number::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(135, 206, 235, 0.25) 0%, transparent 70%);
+            z-index: -1;
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .milestone-label {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* SECCIÓN 4: FAMILIA */
+        .family-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(230, 230, 250, 0.2) 0%, rgba(175, 238, 238, 0.2) 100%);
+            position: relative;
+        }
+
+        .family-container {
+            text-align: center;
+            max-width: 600px;
+            animation: fadeInUp 1s ease both;
+        }
+
+        .family-image-wrapper {
+            position: relative;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .family-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110%;
+            height: 110%;
+            background: conic-gradient(from 0deg, #87CEEB, #AFEEEE, #DDA0DD, #FFB6C1, #87CEEB);
+            border-radius: 30px;
+            z-index: -1;
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .family-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            display: block;
+            user-select: none;
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -webkit-touch-callout: none;
+        }
+
+        .family-message {
+            margin-top: 50px;
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            font-weight: 700;
+            color: #ffffff;
+            animation: fadeInUp 1s ease 0.5s both;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CONFETTI EFFECT */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--color-primary);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .celebration-emoji {
+                font-size: 60px;
+            }
+
+            .hero h1 {
+                margin: 10px 0;
+            }
+
+            .message-card {
+                padding: 1.5rem;
+                margin: 15px;
+            }
+
+            .message-card p {
+                font-size: 1.3rem;
+            }
+
+            .milestone-container {
+                gap: 20px;
+            }
+
+            .family-image-wrapper::before {
+                width: 105%;
+                height: 105%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .celebration-emoji {
+                font-size: 50px;
+            }
+
+            .milestone-container {
+                grid-template-columns: 1fr;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        /* SCROLL PARALLAX */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SECCIÓN 1: HERO -->
+    <section class="hero">
+        <div class="floating-emojis" id="floatingEmojis"></div>
+        
+        <div class="hero-content">
+            <span class="celebration-emoji">🎉</span>
+            <h1>¡FELIZ<br>CUMPLEAÑOS<br><span style="font-size: 0.9em;">ULISES!</span></h1>
+            <p class="subtitle">happy birthday to you!!</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: MENSAJES -->
+    <section class="messages-section">
+        <div class="message-card">
+            <p>you are amazing!</p>
+        </div>
+        <div class="message-card">
+            <p>que cumplas muchos más</p>
+        </div>
+        <div class="message-card">
+            <p>Congratulations</p>
+        </div>
+        <div class="message-card">
+            <p>Nuestros mejores deseos</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: HITOS -->
+    <section class="milestone-section">
+        <div class="milestone-container">
+            <div class="milestone-item">
+                <span class="milestone-number">🌟</span>
+                <span class="milestone-label">Just be you</span>
+            </div>
+            <div class="milestone-item center-milestone">
+                <span class="milestone-number">15</span>
+                <span class="milestone-label">Años cumplidos</span>
+            </div>
+            <div class="milestone-item">
+                <span class="milestone-number">∞</span>
+                <span class="milestone-label">Posibilidades</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: FAMILIA -->
+    <section class="family-section">
+        <div class="family-container">
+            <div class="family-image-wrapper">
+                <!-- REEMPLAZA ESTA URL CON TU IMAGEN -->
+                <img 
+                    src="img.jpg" 
+                    alt="Familia celebrando" 
+                    class="family-image"
+                    ondragstart="return false"
+                    oncontextmenu="return false"
+                >
+            </div>
+            <div class="family-message">José, Mine y Sofia<br>Te deseamos lo mejor para ti<br>y te mandamos un abrazo a la distancia</div>
+        </div>
+    </section>
+
+    <script>
+        // CREAR EMOJIS FLOTANTES
+        function createFloatingEmojis() {
+            const emojis = ['🎂', '🎈', '🎁', '⭐', '🎊', '💝', '🌟', '🎆'];
+            const container = document.getElementById('floatingEmojis');
+            
+            emojis.forEach((emoji, index) => {
+                const span = document.createElement('span');
+                span.className = 'emoji-float';
+                span.textContent = emoji;
+                span.style.left = Math.random() * 100 + '%';
+                span.style.top = Math.random() * 100 + '%';
+                span.style.animationDelay = index * 0.3 + 's';
+                span.style.animationDuration = (4 + Math.random() * 2) + 's';
+                container.appendChild(span);
+            });
+        }
+
+        // CREAR CONFETTI
+        function createConfetti() {
+            const colors = [
+                'var(--color-primary)',
+                'var(--color-secondary)',
+                'var(--color-accent1)',
+                'var(--color-accent2)',
+                'var(--color-accent3)',
+                'var(--color-accent4)'
+            ];
+
+            function makeConfetti() {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                document.body.appendChild(confetti);
+
+                const duration = Math.random() * 2 + 2;
+                const xMove = (Math.random() - 0.5) * 200;
+                const yMove = window.innerHeight + 100;
+                const rotation = Math.random() * 720;
+
+                confetti.animate([
+                    {
+                        transform: 'translateY(0) translateX(0) rotate(0deg)',
+                        opacity: 1
+                    },
+                    {
+                        transform: `translateY(${yMove}px) translateX(${xMove}px) rotate(${rotation}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                setTimeout(() => confetti.remove(), duration * 1000);
+            }
+
+            // Crear confetti cada 300ms
+            setInterval(makeConfetti, 300);
+        }
+
+        // PARALLAX EFFECT ON SCROLL
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // PROTEGER IMAGEN DE DESCARGA
+        document.addEventListener('DOMContentLoaded', () => {
+            const familyImage = document.querySelector('.family-image');
+            
+            // Deshabilitar click derecho
+            familyImage.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                return false;
+            });
+
+            // Deshabilitar arrastrar
+            familyImage.addEventListener('dragstart', (e) => {
+                e.preventDefault();
+                return false;
+            });
+
+            // Deshabilitar selección
+            familyImage.style.userSelect = 'none';
+            familyImage.style.webkitUserSelect = 'none';
+            familyImage.style.webkitTouchCallout = 'none';
+        });
+
+        // INICIAR ANIMACIONES
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingEmojis();
+            createConfetti();
+        });
+
+        // ANIMAR NÚMEROS AL SCROLL
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        // OBSERVER PARA MESSAGE CARDS
+        const messageObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Alternamos entre slide-left y slide-right
+                    const messageCards = document.querySelectorAll('.message-card');
+                    const cardIndex = Array.from(messageCards).indexOf(entry.target);
+                    
+                    if (cardIndex % 2 === 0) {
+                        entry.target.classList.add('slide-left');
+                    } else {
+                        entry.target.classList.add('slide-right');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.message-card').forEach(card => {
+            messageObserver.observe(card);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInScale 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.milestone-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
